@@ -19,4 +19,6 @@ TODO
 --
 midi config changes
 gate time
+turn notifications off during preference loading?
+
 

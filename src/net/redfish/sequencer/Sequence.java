@@ -18,9 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import hm.mono.JSON;
 import hm.mono.MapWrapper;
-import hm.mono.OurJSONStringifier;
 
 // PUBLIC CLASS
 
@@ -154,7 +152,7 @@ public class Sequence
 	public void
 	selectOption(int inStepNumber)
 	{
-		System.out.println("select option for step " + inStepNumber);
+		// System.out.println("select option for step " + inStepNumber);
 
 		getStep(inStepNumber).selectOption();
 	}

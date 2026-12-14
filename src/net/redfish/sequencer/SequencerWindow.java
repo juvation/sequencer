@@ -1500,8 +1500,7 @@ public class SequencerWindow
 		{
 			System.err.println("midi stop received");
 
-			// don't reset the tick count here, as continue requires it
-			this.isRunning = false;
+			stop();
 		}
 		else
 		{
@@ -1602,7 +1601,10 @@ public class SequencerWindow
 	public void
 	sendMidiNoteOff(int inNoteNumber)
 	{
-		System.err.println("sendMidiNoteOff(" + inNoteNumber + ")");
+		if (this.log)
+		{
+			System.err.println("sendMidiNoteOff(" + inNoteNumber + ")");
+		}
 
 		// do this discretely so that we don't get a confusing "midi note on" log line...
 		try
@@ -1621,7 +1623,10 @@ public class SequencerWindow
 	public void
 	sendMidiNoteOn(int inNoteNumber, int inVelocity)
 	{
-		System.err.println("sendMidiNoteOn(" + inNoteNumber + ", " + inVelocity + ")");
+		if (this.log)
+		{
+			System.err.println("sendMidiNoteOn(" + inNoteNumber + ", " + inVelocity + ")");
+		}
 
 		try
 		{
@@ -1852,18 +1857,24 @@ public class SequencerWindow
 		}
 	}
 
+	// MIDI stop comes through here too
+	// don't reset the tick count as MIDI continue requires it
 	public void
 	stop()
 	{
 		if (this.isRunning)
 		{
-			this.timer.cancel();
-			this.timer = null;
-			this.timerTask = null;
+			if (this.timer != null)
+			{
+				this.timer.cancel();
+				this.timer = null;
+				this.timerTask = null;
+	
+				System.err.println("timer ran for " + this.timerTickCount + " ticks");
+			}
 
 			this.isRunning = false;
 
-			System.err.println("timer ran for " + this.timerTickCount + " ticks");
 		}
 		else
 		{
@@ -2466,7 +2477,10 @@ System.err.println ("using JavaMIDI for MIDI");
 					this.currentOption.valid = true;
 
 					// map the note to our scale
-					System.err.println("mapped " + this.currentOption.note + " to " + this.keyMap[this.currentOption.note]);
+					if (this.log)
+					{
+						System.err.println("mapped " + this.currentOption.note + " to " + this.keyMap[this.currentOption.note]);
+					}
 
 					this.currentOption.note = this.keyMap[this.currentOption.note];
 
@@ -2480,11 +2494,14 @@ System.err.println ("using JavaMIDI for MIDI");
 
 				if (this.currentOption.valid)
 				{
-					System.err.println("step: " + stepNumber
-						+ " note: " + this.currentOption.note
-						+ " mute: " + this.currentOption.mute
-						+ " tie: " + this.currentOption.tie
-						+ " ratchet: " + this.currentOption.ratchet);
+					if (this.log)
+					{
+						System.err.println("step: " + stepNumber
+							+ " note: " + this.currentOption.note
+							+ " mute: " + this.currentOption.mute
+							+ " tie: " + this.currentOption.tie
+							+ " ratchet: " + this.currentOption.ratchet);
+					}
 
 					if (!this.currentOption.mute)
 					{
@@ -2651,6 +2668,9 @@ System.err.println ("using JavaMIDI for MIDI");
 	private JComboBox
 	keyPopup;
 
+	private boolean
+	log = false;
+
 	private int
 	midiChannel0 = 0;
 	
@@ -2795,7 +2815,10 @@ System.err.println ("using JavaMIDI for MIDI");
 		public void
 		run ()
 		{
-			System.err.println("RunnableSelectStepTask.run() setting step: " + this.stepNumber);
+			if (SequencerWindow.this.log)
+			{
+				System.err.println("RunnableSelectStepTask.run() setting step: " + this.stepNumber);
+			}
 
 			SequencerWindow.this.currentStepTable.setColumnSelectionInterval(this.stepNumber, this.stepNumber);
 			SequencerWindow.this.currentStepTable.setRowSelectionInterval(0, 0);

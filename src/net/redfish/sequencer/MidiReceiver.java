@@ -86,7 +86,7 @@ public class MidiReceiver
 				{
 					if (shortMessage.getData2() == 0)
 					{
-						this.midiHost.onMidiNoteOff(shortMessage.getData1(), 0);
+						this.midiHost.onMidiNoteOff(shortMessage.getData1(), 64);
 					}
 					else
 					{
