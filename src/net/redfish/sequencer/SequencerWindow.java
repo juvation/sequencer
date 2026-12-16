@@ -2524,7 +2524,7 @@ System.err.println ("using JavaMIDI for MIDI");
 			}
 			// if ratcheting then turn off note 1 here
 			case 2:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOff(this.currentOption.note);
 				}
@@ -2532,7 +2532,7 @@ System.err.println ("using JavaMIDI for MIDI");
 				
 			// if ratcheting then turn on note 2 here
 			case 3:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOn(this.currentOption.note, this.currentOption.velocity);
 				}
@@ -2540,7 +2540,7 @@ System.err.println ("using JavaMIDI for MIDI");
 				
 			// if ratcheting then turn off note 2 here
 			case 5:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOff(this.currentOption.note);
 				}
@@ -2548,7 +2548,7 @@ System.err.println ("using JavaMIDI for MIDI");
 				
 			// if ratcheting then turn on note 3 here
 			case 6:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOn(this.currentOption.note, this.currentOption.velocity);
 				}
@@ -2556,7 +2556,7 @@ System.err.println ("using JavaMIDI for MIDI");
 
 			// if ratcheting then turn off note 3 here
 			case 8:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOff(this.currentOption.note);
 				}
@@ -2564,7 +2564,7 @@ System.err.println ("using JavaMIDI for MIDI");
 			
 			// if ratcheting then turn on note 4 here
 			case 9:
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOn(this.currentOption.note, this.currentOption.velocity);
 				}
@@ -2573,7 +2573,7 @@ System.err.println ("using JavaMIDI for MIDI");
 			// if ratcheting then turn off note 4 here
 			case 11:
 			{
-				if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && this.currentOption.ratchet)
+				if (this.currentOption.valid && this.currentOption.ratchet && !this.currentOption.mute && !this.currentOption.tie)
 				{
 					sendMidiNoteOff(this.currentOption.note);
 				}
@@ -2588,8 +2588,8 @@ System.err.println ("using JavaMIDI for MIDI");
 		// now sort out whether to turn a non-ratchet note off
 		if (this.currentOption.valid && !this.currentOption.mute && !this.currentOption.tie && !this.currentOption.ratchet)
 		{
-			// TODO should this be GTE?
-			if (subtick == this.currentOption.gateTime / 12)
+			// the >= here is backside protect mode
+			if (subtick >= this.currentOption.gateTime / 12)
 			{
 				sendMidiNoteOff(this.currentOption.note);
 
