@@ -20,5 +20,10 @@ TODO
 midi config changes
 gate time
 turn notifications off during preference loading?
-
+reset probability
+transpose
+rotate
+shift?
+probability invert LOL
+destructive quantise
 
